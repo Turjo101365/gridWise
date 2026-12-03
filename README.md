@@ -17,7 +17,7 @@
   <img src="docs/screens/overview.webp" width="1200" alt="GridWise console: battery, expected demand, plan status and today’s energy chart">
 </p>
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Screenshots](#screenshots) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
 
 ## In 30 seconds
 
@@ -35,6 +35,15 @@ flowchart LR
   G --> P["Linear program<br/>SciPy HiGHS"]
   P --> S["24-hour schedule<br/>solar · battery · grid"]
 ```
+
+## Screenshots
+
+Every page, one picture each. Captured from the live site.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/overview.webp" alt="Overview"><br><sub><b>Overview</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/scenario.webp" alt="Scenario"><br><sub><b>Scenario</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/schedule.webp" alt="Generated 24-hour schedule"><br><sub><b>Generated 24-hour schedule</b></sub></td></tr>
+</table>
 
 ## Limitations
 
