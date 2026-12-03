@@ -1,3 +1,64 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.svg">
+  <img alt="GridWise: Plain-English directives, provably optimal schedules." src="docs/brand/banner-light.svg" width="100%">
+</picture>
+
+**Smart campus microgrid scheduling, built for the BUP CSE Fest 2026 Software & AI Hackathon.** An LLM turns an operator’s plain-English instructions into structured overrides, deterministic guardrails validate them, and an exact linear program (SciPy HiGHS) produces the cheapest safe 24-hour plan for solar, battery and grid.
+
+![BUP CSE Fest 2026: Finalist](https://img.shields.io/badge/BUP%20CSE%20Fest%202026-Finalist-F59E0B) ![Python: 3.12](https://img.shields.io/badge/Python-3.12-1F1214?logo=python) ![FastAPI: API](https://img.shields.io/badge/FastAPI-API-1F1214?logo=fastapi) ![SciPy: HiGHS LP](https://img.shields.io/badge/SciPy-HiGHS%20LP-1F1214?logo=scipy)
+
+|  |  |
+| --- | --- |
+| **Live console** | <https://gridwise-hampton.onrender.com> |
+| **Upstream** | [fairuz-anadi/gridWise](https://github.com/fairuz-anadi/gridWise) |
+| **Repository** | https://github.com/Turjo101365/gridwise |
+
+<p align="center">
+  <img src="docs/screens/overview.webp" width="1200" alt="GridWise console: battery, expected demand, plan status and today’s energy chart">
+</p>
+
+**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+
+## In 30 seconds
+
+- **The problem.** Energy directives come in words (“keep the library cool, the panels are dusty”); optimizers need numbers.
+- **What we built.** A FastAPI service and React operator console that bridge the two.
+- **How we use AI.** The LLM only interprets language. Guardrails check every override, and the LP — not the model — computes the schedule.
+- **Where it stands.** Live; finalist at BUP CSE Fest 2026.
+
+## How it works
+
+```mermaid
+flowchart LR
+  O["Operator directive<br/>plain English"] --> L["LLM interpreter<br/>OpenAI / Groq"]
+  L --> G["Deterministic guardrails"]
+  G --> P["Linear program<br/>SciPy HiGHS"]
+  P --> S["24-hour schedule<br/>solar · battery · grid"]
+```
+
+## Limitations
+
+- Prices, loads and solar profiles are scenario inputs, not live campus meters.
+
+## Team
+
+| Name | Role | GitHub |
+| --- | --- | --- |
+| Fairuz Anadi | API, LP optimizer, deployment | [@fairuz-anadi](https://github.com/fairuz-anadi) |
+| Tanmoy Chowdhury Turjo | LLM interpretation, prompts, guardrails | [@Turjo101365](https://github.com/Turjo101365) |
+| Samprity Haque | Operator console, UI/UX, documentation | — |
+
+## Licence
+
+No licence file has been added yet; all rights reserved by the authors until one is.
+
+## Full technical documentation
+
+The complete original write-up — architecture, API reference, configuration and design notes — is kept below unchanged.
+
+<details>
+<summary><b>Open the full documentation</b></summary>
+
 # GridWise — Smart Campus Energy Optimization
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
@@ -672,3 +733,9 @@ GridWise was originally developed for the **BUP CSE Fest 2026 Software & AI Hack
 - **Total Provider Outages**: If all configured LLM providers are unreachable, directives default to `no_op` (with a transparent message in the explanation), and optimization proceeds using physical campus constraints alone.
 - **Overlapping Directive Semantics**: Overlapping solar reductions multiply factors (taking the more restrictive derating), while overlapping reserves or grid caps apply the strictest limit.
 - **Process-Local Caching**: The built-in LRU interpretation cache is process-local and does not synchronize across distributed, multi-instance horizontal replicas.
+
+</details>
+
+---
+
+<p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
