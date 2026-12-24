@@ -1,0 +1,53 @@
+/* ---------- progress ---------- */
+.progress {
+  display: grid;
+  gap: 18px;
+  padding: 40px 32px;
+  justify-items: center;
+  text-align: center;
+}
+.progress .steps {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  width: min(420px, 100%);
+}
+.step {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 500;
+}
+.step .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  justify-self: center;
+}
+.step.active {
+  color: var(--text);
+}
+.step.active .dot {
+  border-color: var(--mint);
+  animation: pulse 1.1s ease-in-out infinite;
+}
+.step.done {
+  color: var(--text);
+}
+.step.done .dot {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.step .t {
+  font-size: 12.5px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px var(--mint-soft);
+  }
+}
