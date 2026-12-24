@@ -3,50 +3,7 @@
 
 @import './styles/tokens.css';
 @import './styles/buttons.css';
-
-/* ---------- chips / status ---------- */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.chip::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.chip.ok {
-  background: var(--mint-soft);
-  color: var(--mint-text);
-}
-/* System status: informative, never competing with the primary action. Dot stays green. */
-.chip.status {
-  background: var(--status-bg);
-  color: var(--status-fg);
-}
-.chip.status.ok::before {
-  background: var(--mint);
-}
-.chip.warn {
-  background: var(--amber-soft);
-  color: var(--amber);
-}
-.chip.bad {
-  background: var(--red-soft);
-  color: var(--red);
-}
-.chip.plain::before {
-  display: none;
-}
+@import './styles/status.css';
 
 /* ---------- theme toggle ---------- */
 .theme-btn {
