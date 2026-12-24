@@ -1,0 +1,50 @@
+/* ---------- hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+}
+.hero .lead {
+  color: var(--muted);
+  font-size: 16px;
+  margin-top: 8px;
+  max-width: 56ch;
+}
+.hero .side {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+}
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero .side {
+    justify-items: start;
+  }
+}
+.sample-select {
+  position: relative;
+  display: inline-grid;
+}
+.sample-select select {
+  appearance: none;
+  padding: 10px 40px 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+  max-width: 340px;
+}
+.sample-select::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
